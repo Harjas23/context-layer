@@ -1,0 +1,4 @@
+from app.config.settings import OPENROUTER_API_KEY, SUPABASE_URL
+
+print("OPENROUTER:", OPENROUTER_API_KEY)
+print("SUPABASE:", SUPABASE_URL)

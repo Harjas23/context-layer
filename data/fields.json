@@ -1,0 +1,45 @@
+[
+  {
+    "table_name": "stores",
+    "column_name": "brand",
+    "dtype": "text",
+    "description": "Name of the company or brand operating the store. Used to filter stores belonging to a specific business when analyzing expansion or presence.",
+    "example": "See’s Candies"
+  },
+  {
+    "table_name": "stores",
+    "column_name": "industry",
+    "dtype": "integer",
+    "description": "Standard Industrial Classification (SIC) code representing the industry of the business. Helps identify comparable businesses and competitors within the same category.",
+    "example": 5441
+  },
+  {
+    "table_name": "stores",
+    "column_name": "city",
+    "dtype": "text",
+    "description": "City where the store is physically located. Helps identify geographic coverage, demand clusters, and potential expansion gaps.",
+    "example": "Los Angeles"
+  },
+  {
+    "table_name": "stores",
+    "column_name": "state",
+    "dtype": "text",
+    "description": "State or regional subdivision of the store location. Useful for regional analysis and filtering within a country.",
+    "example": "California"
+  },
+  {
+    "table_name": "stores",
+    "column_name": "country",
+    "dtype": "text",
+    "description": "Country where the store operates. Critical for aligning results with ICP-defined operating regions like USA or Canada.",
+    "example": "USA"
+  },
+  {
+    "table_name": "stores",
+    "column_name": "foot_traffic",
+    "dtype": "integer",
+    "description": "Estimated average number of daily visitors in the store’s area. Higher values indicate stronger customer demand and better potential for new store openings.",
+    "example": 500
+  }
+
+]

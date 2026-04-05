@@ -1,0 +1,6 @@
+chromadb
+streamlit
+sentence-transformers
+python-dotenv
+requests
+langgraph

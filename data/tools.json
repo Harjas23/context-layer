@@ -1,0 +1,18 @@
+[
+  {
+    "name": "sql_executor",
+    "description": "Execute SQL queries on structured store and company data to analyze locations, demand, and expansion opportunities. Always verify logic of query before executing this tool"
+  },
+  {
+    "name": "buying_signals",
+    "description": "Fetch external signals like, hiring, or funding trends using Serper and stored data, requires company name as input."
+  },
+  {
+    "name": "weather",
+    "description": "Fetch weather data for specific location"
+  },
+   {
+    "name": "enrich",
+    "description": "Fetch address, linkedin, email id for a given person. Required input is name of a person or email of a person or address of a person or combination of any of these"
+  }
+]
