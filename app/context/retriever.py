@@ -2,7 +2,7 @@ from app.context.vector_store import collection
 from app.context.embeddings import embed
 
 
-def retrieve(query: str, top_k: int = 8):
+def retrieve(query: str, top_k: int = 7):
     query_embedding = embed(query)
 
     results = collection.query(
@@ -23,7 +23,11 @@ def retrieve(query: str, top_k: int = 8):
             })
 
         elif meta["type"] == "tool":
-            tools.append(meta["name"])
+            tools.append({
+                "name": meta["name"],
+                "description": meta["description"]
+            })
+            
 
     return {
         "fields": fields,

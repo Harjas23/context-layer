@@ -35,6 +35,8 @@ def planner_node(state):
    
     st.write(state['context']['fields'])
     st.write(state['icp'])
+    st.write(state['context']['tools'])
+    
              
     response = llm.invoke(prompt)
 
@@ -46,6 +48,7 @@ def planner_node(state):
         raise ValueError("LLM did not return valid JSON")
 
     state["plan"] = decision["plan"]
+    st.write(state["plan"])
     state["tool"] = decision["tool"]
     state["tool_input"] = decision["tool_input"]
 
