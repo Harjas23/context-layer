@@ -1,5 +1,6 @@
 import json
 import streamlit as st
+import pandas as pd
 def planner_node(state):
     llm = state["llm"]
 
@@ -29,13 +30,146 @@ def planner_node(state):
     "tool_input": "..."
     }}
     """
-    import streamlit as st
+    
 
     
    
-    st.write(state['context']['fields'])
-    st.write(state['icp'])
-    st.write(state['context']['tools'])
+    st.markdown("""
+    <style>
+
+    .main {
+        background-color: #0e1117;
+    }
+
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    /* Card container */
+    .card {
+        background-color: #161b22;
+        padding: 20px;
+        border-radius: 14px;
+        border: 1px solid #30363d;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        margin-bottom: 18px;
+    }
+
+    /* Section title */
+    .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    /* Label text */
+    .label {
+        color: #8b949e;
+        font-size: 13px;
+    }
+
+    /* Value text */
+    .value {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* Tool badge */
+    .badge {
+        background-color: #238636;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin-right: 6px;
+    }
+
+    /* expander spacing */
+    .streamlit-expanderHeader {
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    /* dataframe */
+    [data-testid="stDataFrame"] {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+    # ------------------ TITLE ------------------
+
+    st.title("🧠 Agent Context")
+
+    # ------------------ ICP CARD ------------------
+
+    icp = state["icp"]
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+
+    st.markdown('<div class="section-title">🎯 Ideal Customer Profile</div>', unsafe_allow_html=True)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown(f"""
+        <div class="label">Industry</div>
+        <div class="value">{icp.get("industry")}</div>
+        """, unsafe_allow_html=True)
+
+        st.markdown(f"""
+        <div class="label">Store Type</div>
+        <div class="value">{icp.get("store_type")}</div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown(f"""
+        <div class="label">Competitor</div>
+        <div class="value">{icp.get("competitor")}</div>
+        """, unsafe_allow_html=True)
+
+        st.markdown(f"""
+        <div class="label">Regions</div>
+        <div class="value">{", ".join(icp.get("region", []))}</div>
+        """, unsafe_allow_html=True)
+
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+    # ------------------ FIELDS TABLE ------------------
+
+    fields_df = pd.DataFrame(state["context"]["fields"])
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+
+    st.markdown('<div class="section-title">📊 Available Data Fields</div>', unsafe_allow_html=True)
+
+    st.dataframe(
+        fields_df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+    # ------------------ TOOLS ------------------
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+
+    st.markdown('<div class="section-title">🛠 Tools</div>', unsafe_allow_html=True)
+
+    for tool in state["context"]["tools"]:
+        with st.expander(f"🔧 {tool['name']}"):
+            st.markdown(f"""
+            <div class="badge">agent tool</div>
+            <br><br>
+            {tool["description"]}
+            """, unsafe_allow_html=True)
+
+    st.markdown('</div>', unsafe_allow_html=True)
     
              
     response = llm.invoke(prompt)
