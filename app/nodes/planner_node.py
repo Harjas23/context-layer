@@ -5,9 +5,11 @@ def planner_node(state):
     llm = state["llm"]
 
     prompt = f"""
-    You are supervisor agent for DAX platform, you will be provided essential context and user query,
-    develop a plan to answer the query based on given context and your intelligence(domain knowledge)
-
+    You are supervisor agent for DAX platform, you will be provided - 
+        - User query
+        - Context feteched
+    Develop a plan to anser the user query by understanding intent of query, problem statement 
+    and provided context. Always reason and then develop a plan.
     User Query:
     {state['query']}
 
@@ -22,6 +24,7 @@ def planner_node(state):
 
     IMPORTANT:
     - Use brand name without apostrophe
+    - the architecture only allows single tool call for answer generation, your plan must fit into single tool call.
 
     Return ONLY JSON:
     {{
@@ -101,7 +104,7 @@ def planner_node(state):
 
     # ------------------ TITLE ------------------
 
-    st.title("🧠 Agent Context")
+    st.title("🧠 Fetched Agent Context from Context Layer(Context Slice)")
 
     # ------------------ ICP CARD ------------------
 
@@ -184,6 +187,7 @@ def planner_node(state):
     state["plan"] = decision["plan"]
     st.write(state["plan"])
     state["tool"] = decision["tool"]
+    
     state["tool_input"] = decision["tool_input"]
 
     print("\n🧠 Plan:\n", state["plan"])
