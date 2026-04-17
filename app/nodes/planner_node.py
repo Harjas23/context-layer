@@ -104,7 +104,7 @@ def planner_node(state):
 
     # ------------------ TITLE ------------------
 
-    st.title("🧠 Fetched Agent Context from Context Layer(Context Slice)")
+    st.title("🧠 Fetched Context for Sees Candies")
 
     # ------------------ ICP CARD ------------------
 
